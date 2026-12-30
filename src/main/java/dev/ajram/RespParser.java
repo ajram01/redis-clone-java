@@ -31,13 +31,15 @@ public class RespParser {
     private String handleSimpleString() throws IOException{
 
         StringBuilder value = new StringBuilder();
-        byte[] buf = new byte[1024];
         int n;
 
-        while ((n = request.read(buf)) != -1){
+        while ((n = request.read()) != -1){
 
-            if (n == 13){
+            if (n == 10){
                 break;
+            }
+            if (n == -1){
+                throw new IOException("message cut off");
             }
 
             value.append(String.valueOf((char) n));
